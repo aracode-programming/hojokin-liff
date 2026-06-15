@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head><body>
+予約ページへ移動します…
+<script>
+  const LIFF_ID = "0000000000-xxxxxxxx";              // ← bで発行
+  const TIMEREX_URL = "https://timerex.net/s/team/yoyaku"; // ← 横内アカウントの予約URL
+  liff.init({ liffId: LIFF_ID }).then(async () => {
+    if (!liff.isLoggedIn()) { liff.login(); return; }
+    const p = await liff.getProfile();
+    location.href = TIMEREX_URL + "?line_uid=" + encodeURIComponent(p.userId);
+  }).catch(e => { document.body.innerText = "エラー: " + e; });
+</script>
+</body></html>
